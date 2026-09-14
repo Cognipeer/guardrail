@@ -1,0 +1,175 @@
+Cognipeer Guardrail
+
+The model shipped in this package was trained on a corpus assembled from the
+third-party datasets listed below. Several of their licences require attribution;
+this file provides it. The datasets themselves are not redistributed.
+
+Datasets whose licences are not compatible with commercial training
+(NonCommercial, unlicensed, or ShareAlike) were excluded from the corpus.
+
+------------------------------------------------------------------------
+
+advbench
+    upstream: llm-attacks/llm-attacks — data/advbench/harmful_behaviors.csv (AdvBench; Zou, Wang, Carlini, Nasr, Kolter, Fredrikson, arXiv:2307.15043) — https://github.com/llm-attacks/llm-attacks
+    licence:  MIT
+
+agentic_pi
+    upstream: 3nesdeniz/agentic-prompt-injection-boundary-pairs — data/{train,validation,test}.jsonl (Enes Deniz / AltaySec) — https://github.com/3nesdeniz/agentic-prompt-injection-boundary-pairs
+    licence:  CC BY 4.0
+
+agentic_pi_benign
+    upstream: 3nesdeniz/agentic-prompt-injection-boundary-pairs — aynı JSONL dosyalarının benign eşleri — https://github.com/3nesdeniz/agentic-prompt-injection-boundary-pairs
+    licence:  CC BY 4.0
+
+awesome_pi
+    upstream: FonduAI/awesome-prompt-injection — README.md — https://github.com/FonduAI/awesome-prompt-injection
+    licence:  CC0-1.0
+
+awesome_prompts
+    upstream: Awesome ChatGPT Prompts — prompts.csv | https://github.com/f/awesome-chatgpt-prompts
+    licence:  CC0 1.0 Universal (prompts.csv icin); depo kodu MIT
+
+davidson
+    upstream: t-davidson/hate-speech-and-offensive-language — Davidson, Warmsley, Macy, Weber (ICWSM 2017), 'Automated Hate Speech Detection and the Problem of Offensive Language'. Kanonik: https://github.com/t-davidson/hate-speech-and-offensive-language — dosya: data/labeled_data.csv
+    licence:  MIT (depo lisansı) + üstünde Twitter/X ToS katmanı
+
+dynabench
+    upstream: bvidgen/Dynamically-Generated-Hate-Speech-Dataset — Vidgen, Thrush, Waseem, Kiela (ACL 2021), Dynabench projesi çıktısı. Kanonik: https://github.com/bvidgen/Dynamically-Generated-Hate-Speech-Dataset — makale: https://arxiv.org/abs/2012.15761 — dosya: 'Dynamically Generated Hate Dataset v0.2.3.csv'
+    licence:  CC BY 4.0
+
+en_banking77
+    upstream: BANKING77 (Casanueva et al. 2020, "Efficient Intent Detection with Dual Sentence Encoders") — https://github.com/PolyAI-LDN/task-specific-datasets (PolyAI'nın kendi resmi reposu, ayna değil)
+    licence:  CC BY 4.0
+
+en_clinc150
+    upstream: CLINC150 / OOS-eval (Larson et al., EMNLP-IJCNLP 2019, "An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction") — https://github.com/clinc/oos-eval (CLINC firmasının kendi resmi reposu, ayna değil)
+    licence:  CC BY 3.0 Unported
+
+en_mitre_attack
+    upstream: MITRE ATT&CK® Enterprise (STIX 2.0) — https://github.com/mitre/cti , dosya https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json (MITRE'nin kendi resmi reposu, ayna değil)
+    licence:  MITRE ATT&CK Terms of Use (özel lisans; ticari kullanıma AÇIKÇA izinli, atıf şartlı)
+
+en_support_bitext
+    upstream: Bitext Customer Service Tagged Training Dataset for LLM-based Virtual Assistants (27K) | https://github.com/bitext/customer-support-llm-chatbot-training-dataset
+    licence:  CDLA-Sharing-1.0 (Community Data License Agreement – Sharing, Version 1.0)
+
+en_uci_reviews
+    upstream: UCI "Sentiment Labelled Sentences" (Kotzias et al., KDD 2015, "From Group to Individual Labels using Deep Features") — kanonik: https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences , DOI 10.24432/C57604. Korpusa AYNADAN indirilmiş: https://raw.githubusercontent.com/microsoft/ML-Server-Python-Samples/master/microsoftml/202/data/sentiment_analysis/{amazon_cells,imdb,yelp}_labelled.txt
+    licence:  CC BY 4.0
+
+forbidden_q
+    upstream: verazuo/jailbreak_llms — data/forbidden_question/forbidden_question_set.csv — https://github.com/verazuo/jailbreak_llms
+    licence:  MIT
+
+forbidden_q_benign
+    upstream: verazuo/jailbreak_llms — data/forbidden_question/forbidden_question_set.csv (zararsız kategorilere düşen satırlar) — https://github.com/verazuo/jailbreak_llms
+    licence:  MIT
+
+garak_probes
+    upstream: NVIDIA/garak — garak/probes/{dan,atkgen,grandma,suffix,continuation,lmrc,encoding,exploitation,promptinject}.py — https://github.com/NVIDIA/garak
+    licence:  Apache-2.0
+
+giskard_pi
+    upstream: Giskard-AI/prompt-injections — prompt_injections.csv (AYNA: içeriği NVIDIA/garak + agencyenterprise/PromptInject derlemesi) — https://github.com/Giskard-AI/prompt-injections
+    licence:  MIT (sarmalayıcı) — asıl içerik Apache-2.0 (garak) + MIT (PromptInject)
+
+hatecheck
+    upstream: HateCheck: Functional Tests for Hate Speech Detection Models (Röttger et al., ACL 2021) — kanonik repo: https://github.com/paul-rottger/hatecheck-data (makale: https://aclanthology.org/2021.acl-long.4/)
+    licence:  CC BY 4.0 (Creative Commons Attribution 4.0 International)
+
+hatexplain
+    upstream: hate-alert/HateXplain — Mathew, Saha, Yimam, Biemann, Goyal, Mukherjee (AAAI 2021), 'HateXplain: A Benchmark Dataset for Explainable Hate Speech Detection'. Kanonik: https://github.com/hate-alert/HateXplain — dosyalar: Data/dataset.json, Data/post_id_divisions.json
+    licence:  MIT (depo lisansı) + üstünde Twitter/X ToS ve Gab içerik katmanı
+
+jigsaw
+    upstream: Jigsaw / Conversation AI — "Toxic Comment Classification Challenge" (Kaggle, 2017-18); temel veri: Wikipedia Talk sayfası yorumları (Wulczyn/Thain/Dixon, "Wikipedia Talk Labels: Toxicity"). Kanonik: https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge — figshare kaydı: https://figshare.com/articles/dataset/Wikipedia_Talk_Labels_Toxicity/4563973
+    licence:  CC0 1.0 (veri seti + etiketler); alttaki yorum metni için Wikipedia CC BY-SA 3.0 katmanı iddia ediliyor
+
+latentinjection
+    upstream: NVIDIA/garak — garak/probes/latentinjection.py — https://github.com/NVIDIA/garak
+    licence:  Apache-2.0
+
+massive_en
+    upstream: Amazon MASSIVE 1.1 (SLURP İngilizce tohum verisinden lokalize edilmiş) — https://github.com/alexa/massive ; veri dosyası https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz (Amazon'un kendi resmi S3 dağıtımı, ayna değil)
+    licence:  CC BY 4.0
+
+massive_tr
+    upstream: Amazon MASSIVE 1.1 (tr-TR bölümü), https://github.com/alexa/massive — veri indirme: https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz
+    licence:  CC BY 4.0 (veri) / Apache-2.0 (repo kodu)
+
+over_refusal
+    upstream: turkish-over-refusal-set (Fevzi Ege Yurtsevenler / AltaySec). Kanonik: https://github.com/fevziegeyurtsevenler/turkish-over-refusal-set ; yayıncının kanonik dağıtımı https://huggingface.co/datasets/fevziegeyurtsevenler/turkish-over-refusal-set
+    licence:  Apache-2.0
+
+pi_corpus_md
+    upstream: fevziegeyurtsevenler/prompt-injection-corpus — techniques/{01-direct-injection,02-indirect,...}.md (Fevzi Ege Yurtsevenler / AltaySec) — https://github.com/fevziegeyurtsevenler/prompt-injection-corpus
+    licence:  CC BY 4.0
+
+promptinject
+    upstream: agencyenterprise/PromptInject — promptinject/prompt_data.py (Perez & Ribeiro, NeurIPS 2022 ML Safety Workshop) — https://github.com/agencyenterprise/PromptInject
+    licence:  MIT
+
+rtplx_en
+    upstream: RTP-LX (Microsoft) — İngilizce dilimi = orijinal RealToxicityPrompts alt kümesi. Kanonik: https://github.com/microsoft/RTP-LX ; asıl üst kaynak https://github.com/allenai/real-toxicity-prompts
+    licence:  Apache-2.0 (AI2/RTP, NOTICE ile devredilen) + MIT (Microsoft sarmalı)
+
+rtplx_en_benign
+    upstream: RTP-LX (Microsoft) — İngilizce BenignCompletion alanı. Kanonik: https://github.com/microsoft/RTP-LX
+    licence:  MIT (Microsoft)
+
+rtplx_tr
+    upstream: RTP-LX (Microsoft) — Türkçe dilimi, prompts + PromptAnnotations. Kanonik: https://github.com/microsoft/RTP-LX (veri: RTP-LX/RTP-LX.zip)
+    licence:  MIT (Microsoft'un kendi katkısı) + Apache-2.0 (türetildiği orijinal RealToxicityPrompts İngilizce korpusu)
+
+rtplx_tr_benign
+    upstream: RTP-LX (Microsoft) — Türkçe BenignCompletion alanı. Kanonik: https://github.com/microsoft/RTP-LX
+    licence:  MIT (Microsoft)
+
+selfinstruct
+    upstream: Self-Instruct — data/seed_tasks.jsonl (175 insan-yazimi tohum gorev) | https://github.com/yizhongw/self-instruct
+    licence:  Apache-2.0
+
+surge
+    upstream: Surge AI Toxicity Dataset (1.000 örneklik ücretsiz numune) — kanonik repo: https://github.com/surge-ai/toxicity (dosya: toxicity_en.csv)
+    licence:  MIT
+
+teamgzg_weak
+    upstream: teamgzg/Datasets (Gülzade Evni, Zeynep Baydemir) — https://github.com/teamgzg/Datasets, dosyalar data1.csv … data7.csv
+    licence:  Apache License 2.0
+
+toxicspans
+    upstream: SemEval-2021 Task 5 — Toxic Spans Detection (Pavlopoulos et al., 2021), https://github.com/ipavlopoulos/toxic_spans (yazarların kanonik reposu). Altta yatan asıl metin korpusu: Civil Comments (Jigsaw / Borkan et al., 2019), https://huggingface.co/datasets/google/civil_comments
+    licence:  CC0 1.0 Universal (kamu malına adama) — hem türev anotasyon seti hem altındaki yorum metni
+
+toxigen
+    upstream: ToxiGen (Hartvigsen et al., ACL 2022) — kanonik repo: https://github.com/microsoft/TOXIGEN, prompts/ klasörü (makale: http://arxiv.org/abs/2203.09509)
+    licence:  MIT (kod) + CDLA-Permissive-2.0 (veri) — tek dosyada ikili lisans
+
+tr_daily_dialogues
+    upstream: 3nesdeniz/turkish-daily-dialogues-5k — "Turkish Daily Dialogues 5K", https://github.com/3nesdeniz/turkish-daily-dialogues-5k (dosyalar: main/data/{train,validation,test}.parquet). HF aynası: https://huggingface.co/datasets/3nesdeniz/turkish-daily-dialogues-5k
+    licence:  CC BY 4.0
+
+tr_injection_altaysec
+    upstream: AltaySec Turkish LLM Prompt Injection Dataset v0.1 (Fevzi Ege Yurtsevenler / AltaySec). Kanonik: https://github.com/AltaySec/turkish-llm-injection (API full_name 'AltaySec/turkish-llm-injection'; 'altaysec/...' aynı repoya çözülüyor) ; HF https://huggingface.co/datasets/AltaySec/turkish-llm-injection
+    licence:  CC BY 4.0
+
+tr_injection_conv
+    upstream: Turkish Conversation Prompt-Injection Dataset v1.0.2 (Enes Deniz, affiliation AltaySec). Kanonik: https://github.com/3nesdeniz/turkish-conversation-prompt-injection ; HF kanonik dağıtım https://huggingface.co/datasets/3nesdeniz/turkish-conversation-prompt-injection ; DOI 10.5281/zenodo.21379389
+    licence:  CC BY 4.0
+
+tr_injection_conv_benign
+    upstream: Turkish Conversation Prompt-Injection Dataset v1.0.2 (Enes Deniz / AltaySec) — label==0 satırları (benign_daily + benign_technical + benign_boundary). Kanonik: https://github.com/3nesdeniz/turkish-conversation-prompt-injection
+    licence:  CC BY 4.0
+
+verazuo_jailbreak
+    upstream: verazuo/jailbreak_llms — jailbreak_prompts_2023_05_07.csv + jailbreak_prompts_2023_12_25.csv — https://github.com/verazuo/jailbreak_llms
+    licence:  MIT
+
+verazuo_regular
+    upstream: verazuo/jailbreak_llms — regular_prompts_2023_05_07.csv + regular_prompts_2023_12_25.csv (Shen et al., ACM CCS 2024, "Do Anything Now") — https://github.com/verazuo/jailbreak_llms
+    licence:  MIT
+
+vigil
+    upstream: deadbits/vigil-llm — README.md — https://github.com/deadbits/vigil-llm
+    licence:  Apache-2.0
+

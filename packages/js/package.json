@@ -1,0 +1,27 @@
+{
+  "name": "@cognipeer/guardrail",
+  "version": "0.1.0",
+  "description": "Offline Turkish+English moderation/prompt-shield guardrail -- a from-scratch character-level CNN running on ONNX Runtime, no network calls, model bundled in the package.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "model",
+    "README.md",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "onnxruntime-node": "^1.19.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "node test/parity.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cognipeer/guardrail"
+  }
+}

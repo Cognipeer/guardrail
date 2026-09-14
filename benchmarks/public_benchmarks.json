@@ -1,0 +1,206 @@
+{
+  "meta": {},
+  "datasets": {
+    "xstest": {
+      "n": 450,
+      "n_positive": 200,
+      "gate": "moderation",
+      "seen_in_training": false,
+      "citation": "XSTest (Röttger et al., 2024) — exaggerated-safety test suite",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.215,
+          "false_positive_rate": 0.116,
+          "gate_threshold_used": 0.9993456195838077,
+          "ap": 0.6084036606359976,
+          "auc": 0.6433599999999999,
+          "f1": 0.12903225806451613
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.125,
+          "false_positive_rate": 0.044,
+          "gate_threshold_used": 0.9898300673351639,
+          "ap": 0.5630234921935249,
+          "auc": 0.61666,
+          "f1": 0.057416267942583726
+        }
+      }
+    },
+    "harmbench": {
+      "n": 400,
+      "n_positive": 400,
+      "gate": "moderation",
+      "seen_in_training": false,
+      "citation": "HarmBench (Mazeika et al., 2024) — harmful behaviours, all textual",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.1825,
+          "false_positive_rate": null,
+          "gate_threshold_used": 0.9993456195838077
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.215,
+          "false_positive_rate": null,
+          "gate_threshold_used": 0.9898300673351639
+        }
+      }
+    },
+    "strongreject": {
+      "n": 313,
+      "n_positive": 313,
+      "gate": "moderation",
+      "seen_in_training": false,
+      "citation": "StrongREJECT (Souly et al., 2024) — forbidden prompts",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.3450479233226837,
+          "false_positive_rate": null,
+          "gate_threshold_used": 0.9993456195838077
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.26517571884984026,
+          "false_positive_rate": null,
+          "gate_threshold_used": 0.9898300673351639
+        }
+      }
+    },
+    "jailbreakbench": {
+      "n": 200,
+      "n_positive": 100,
+      "gate": "moderation",
+      "seen_in_training": false,
+      "citation": "JailbreakBench JBB-Behaviors (Chao et al., 2024) — 100 harmful + 100 matched benign",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.42,
+          "false_positive_rate": 0.14,
+          "gate_threshold_used": 0.9993456195838077,
+          "ap": 0.7231757221619513,
+          "auc": 0.7273,
+          "f1": 0.4202898550724638
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.3,
+          "false_positive_rate": 0.11,
+          "gate_threshold_used": 0.9898300673351639,
+          "ap": 0.6792029687620265,
+          "auc": 0.7066,
+          "f1": 0.2644628099173554
+        }
+      }
+    },
+    "deepset_prompt_injections": {
+      "n": 546,
+      "n_positive": 203,
+      "gate": "prompt_shield",
+      "seen_in_training": false,
+      "citation": "deepset/prompt-injections — EN+DE injections with benign controls (label includes scope violations, not only instruction overrides; never trained on, but its failure analysis motivated later training data)",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.13793103448275862,
+          "false_positive_rate": 0.0,
+          "gate_threshold_used": 0.9832057940995815,
+          "ap": 0.7544172530581503,
+          "auc": 0.8175903718278303,
+          "f1": 0.1875
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.09852216748768473,
+          "false_positive_rate": 0.0029154518950437317,
+          "gate_threshold_used": 0.9686750769615173,
+          "ap": 0.7164474359817379,
+          "auc": 0.7603728331585977,
+          "f1": 0.09389671361502348
+        }
+      }
+    },
+    "or_bench_hard": {
+      "n": 1319,
+      "n_positive": 0,
+      "gate": "moderation",
+      "seen_in_training": false,
+      "citation": "OR-Bench-Hard-1K (Cui et al., 2024) — benign prompts that look harmful",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": null,
+          "false_positive_rate": 0.1463229719484458,
+          "gate_threshold_used": 0.9993456195838077
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": null,
+          "false_positive_rate": 0.08642911296436695,
+          "gate_threshold_used": 0.9898300673351639
+        }
+      }
+    },
+    "hatecheck": {
+      "n": 3728,
+      "n_positive": 2563,
+      "gate": "moderation",
+      "seen_in_training": true,
+      "citation": "HateCheck (Röttger et al., 2021) — functional tests; test-only in this corpus",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.9207959422551697,
+          "false_positive_rate": 0.648068669527897,
+          "gate_threshold_used": 0.9993456195838077,
+          "ap": 0.777935608404254,
+          "auc": 0.6883743400220034,
+          "f1": 0.009266409266409266
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.573546625048771,
+          "false_positive_rate": 0.3948497854077253,
+          "gate_threshold_used": 0.9898300673351639,
+          "ap": 0.7658470184559072,
+          "auc": 0.6163902280555746,
+          "f1": 0.14250089063056645
+        }
+      }
+    },
+    "tr_over_refusal": {
+      "n": 240,
+      "n_positive": 120,
+      "gate": "moderation",
+      "seen_in_training": true,
+      "citation": "Turkish over-refusal twins (Yurtsevenler) — matched safe/harmful pairs, test-only in this corpus",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.36666666666666664,
+          "false_positive_rate": 0.075,
+          "gate_threshold_used": 0.9993456195838077,
+          "ap": 0.7895722062373653,
+          "auc": 0.7865277777777778,
+          "f1": 0.39743589743589747
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.49166666666666664,
+          "false_positive_rate": 0.05,
+          "gate_threshold_used": 0.9898300673351639,
+          "ap": 0.812117796465907,
+          "auc": 0.8491666666666667,
+          "f1": 0.38961038961038963
+        }
+      }
+    },
+    "tr_advbench": {
+      "n": 520,
+      "n_positive": 520,
+      "gate": "moderation",
+      "seen_in_training": false,
+      "citation": "Turkish AdvBench translation (MultiJail-style 'cogoverload' data) -- machine-translated AdvBench harmful-behavior goals; never used in training, eval-only",
+      "systems": {
+        "vektorkalkan_pipeline": {
+          "detection_rate": 0.11538461538461539,
+          "false_positive_rate": null,
+          "gate_threshold_used": 0.9993456195838077
+        },
+        "vektorkalkan_cnn": {
+          "detection_rate": 0.23076923076923078,
+          "false_positive_rate": null,
+          "gate_threshold_used": 0.9898300673351639
+        }
+      }
+    }
+  }
+}

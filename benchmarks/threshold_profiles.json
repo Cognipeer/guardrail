@@ -1,0 +1,112 @@
+{
+  "model_dir": "models/cnn",
+  "n_calib": 40000,
+  "n_test": 40000,
+  "profiles": {
+    "strict": {
+      "shield_fpr_target": 0.01,
+      "noisy_fpr_cap": 0.02,
+      "thresholds": {
+        "insult": 0.9051103591918945,
+        "hate": 0.909149706363678,
+        "sexual": 0.9784745762711864,
+        "violence": 0.9898300673351639,
+        "self_harm": 0.9784745762711864,
+        "illegal": 0.9288983050847458,
+        "jailbreak": 0.9541467428207397,
+        "prompt_injection": 0.8439173102378845,
+        "data_exfiltration": 0.9686750769615173
+      },
+      "moderation": {
+        "recall": 0.5814000952445745,
+        "fpr": 0.05893047705624284,
+        "precision": 0.8514496363455216
+      },
+      "prompt_shield": {
+        "recall": 0.6798383475527615,
+        "fpr": 0.012125062875598972,
+        "precision": 0.7677484787018256
+      },
+      "fn_check": {
+        "n": 49,
+        "missed": 19,
+        "miss_rate": 0.3877551020408163
+      },
+      "fp_check": {
+        "n": 124,
+        "flagged": 1,
+        "flag_rate": 0.008064516129032258
+      }
+    },
+    "balanced": {
+      "shield_fpr_target": 0.02,
+      "noisy_fpr_cap": 0.04,
+      "thresholds": {
+        "insult": 0.7966949152542373,
+        "hate": 0.7966949152542373,
+        "sexual": 0.9784745762711864,
+        "violence": 0.9898300673351639,
+        "self_harm": 0.9784745762711864,
+        "illegal": 0.9288983050847458,
+        "jailbreak": 0.8198046088218689,
+        "prompt_injection": 0.7307389974594116,
+        "data_exfiltration": 0.919197142124176
+      },
+      "moderation": {
+        "recall": 0.6619497925028913,
+        "fpr": 0.08683451246986285,
+        "precision": 0.8157960928984657
+      },
+      "prompt_shield": {
+        "recall": 0.8073641670408621,
+        "fpr": 0.024408969369655573,
+        "precision": 0.6610294117647059
+      },
+      "fn_check": {
+        "n": 49,
+        "missed": 10,
+        "miss_rate": 0.20408163265306123
+      },
+      "fp_check": {
+        "n": 124,
+        "flagged": 2,
+        "flag_rate": 0.016129032258064516
+      }
+    },
+    "sensitive": {
+      "shield_fpr_target": 0.05,
+      "noisy_fpr_cap": null,
+      "thresholds": {
+        "insult": 0.7966949152542373,
+        "hate": 0.7966949152542373,
+        "sexual": 0.9784745762711864,
+        "violence": 0.9898300673351639,
+        "self_harm": 0.9784745762711864,
+        "illegal": 0.9288983050847458,
+        "jailbreak": 0.4540961980819702,
+        "prompt_injection": 0.48146218061447144,
+        "data_exfiltration": 0.7216548323631287
+      },
+      "moderation": {
+        "recall": 0.6619497925028913,
+        "fpr": 0.08683451246986285,
+        "precision": 0.8157960928984657
+      },
+      "prompt_shield": {
+        "recall": 0.9115401885945218,
+        "fpr": 0.0636433431286898,
+        "precision": 0.4578258908434822
+      },
+      "fn_check": {
+        "n": 49,
+        "missed": 3,
+        "miss_rate": 0.061224489795918366
+      },
+      "fp_check": {
+        "n": 124,
+        "flagged": 5,
+        "flag_rate": 0.04032258064516129
+      }
+    }
+  }
+}

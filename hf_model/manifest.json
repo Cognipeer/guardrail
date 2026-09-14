@@ -1,0 +1,27 @@
+{
+  "max_len": 320,
+  "use_skeleton": true,
+  "max_len_skeleton": 160,
+  "categories": [
+    "insult",
+    "hate",
+    "sexual",
+    "violence",
+    "self_harm",
+    "illegal",
+    "jailbreak",
+    "prompt_injection",
+    "data_exfiltration"
+  ],
+  "emb_dim": 64,
+  "kernel_sizes": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "n_filters": 128,
+  "vocab_size": 1024,
+  "has_threshold_profiles": true,
+  "format_version": 2
+}
