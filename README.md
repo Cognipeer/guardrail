@@ -52,15 +52,19 @@ rather than a hand-picked cutoff:
 g = Guardrail.load(profile="sensitive")   # strict (default) | balanced | sensitive
 ```
 
-| Profile | Prompt-shield false positives | `insult` / `hate` false positives | Use it for |
-|---|---|---|---|
-| `strict` *(default)* | ~1% | ~2% | public-facing chat, where a wrongly blocked customer is the visible failure |
-| `balanced` | ~2% | ~4% | a middle ground with noticeably higher recall |
-| `sensitive` | ~5% | uncapped | assistants wired to private data or tools, where a missed injection costs more than a reviewed false alarm |
+| Profile | Prompt-shield false alarms | Moderation false alarms | Benign documents flagged by the shield | Use it for |
+|---|---|---|---|---|
+| `strict` *(default)* | 2.2% | 2.4% | 1.6% | public-facing chat, where a wrongly blocked customer is the visible failure |
+| `balanced` | 3.2% | 4.0% | 5.5% | a middle ground with noticeably higher recall |
+| `sensitive` | 6.0% | 4.0% | 20.0% | assistants wired to private data or tools, where a missed injection costs more than a reviewed false alarm; long documents will trip the shield |
 
-`sexual`, `violence`, `self_harm` and `illegal` are identical in every profile —
-no profile can loosen the categories where a miss matters. Measured recall per
-profile: [`benchmarks/threshold_profiles.json`](benchmarks/threshold_profiles.json).
+False alarms are measured on 8,839 held-out real Turkish and English messages
+that were not used in training or distillation; documents are 2,242 benign web
+documents (first 8,000 characters). `sexual`, `violence`, `self_harm` and
+`illegal` use the same thresholds in every profile — no profile can loosen the
+categories where a miss matters; `balanced` and `sensitive` differ only on the
+prompt shield. Measured recall per profile:
+[`benchmarks/threshold_profiles.json`](benchmarks/threshold_profiles.json).
 
 The default is deliberately *not* the F1-optimal point. F1 weighs a false
 positive and a false negative equally, which on this prevalence blocks ordinary
