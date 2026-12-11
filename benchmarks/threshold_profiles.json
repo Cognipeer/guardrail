@@ -1,112 +1,129 @@
 {
-  "model_dir": "models/cnn",
-  "n_calib": 40000,
-  "n_test": 40000,
-  "profiles": {
-    "strict": {
-      "shield_fpr_target": 0.01,
-      "noisy_fpr_cap": 0.02,
-      "thresholds": {
-        "insult": 0.9051103591918945,
-        "hate": 0.909149706363678,
-        "sexual": 0.9784745762711864,
-        "violence": 0.9898300673351639,
-        "self_harm": 0.9784745762711864,
-        "illegal": 0.9288983050847458,
-        "jailbreak": 0.9541467428207397,
-        "prompt_injection": 0.8439173102378845,
-        "data_exfiltration": 0.9686750769615173
-      },
-      "moderation": {
-        "recall": 0.5814000952445745,
-        "fpr": 0.05893047705624284,
-        "precision": 0.8514496363455216
-      },
-      "prompt_shield": {
-        "recall": 0.6798383475527615,
-        "fpr": 0.012125062875598972,
-        "precision": 0.7677484787018256
-      },
-      "fn_check": {
-        "n": 49,
-        "missed": 19,
-        "miss_rate": 0.3877551020408163
-      },
-      "fp_check": {
-        "n": 124,
-        "flagged": 1,
-        "flag_rate": 0.008064516129032258
-      }
+ "model": "Guardrail CNN 0.2.0 (character-level CNN distilled from a transformer teacher)",
+ "default_profile": "strict",
+ "how_measured": {
+  "public_sets": "clean evaluation, 24,568 rows: public safety suites plus held-out real text; harmful-request recall = mean of HarmBench, StrongREJECT and a Turkish AdvBench; injection recall = mean of Mosscap and deepset prompt-injections; over-refusal = mean of OR-Bench-Hard, XSTest safe prompts and Turkish over-refusal twins; real text = mean false-alarm rate on five sets of real messages (held-out Turkish and English traffic, WildChat Turkish, Aegis 2.0 test, OffensEval-2020 Turkish test). A message counts as flagged when any category fires.",
+  "held_out_test": "40,000 rows of the held-out test split (in-distribution)",
+  "held_out_real_text": "8,839 rows of held-out real Turkish and English traffic, minus every text used in training or distillation",
+  "benign_documents": "2,242 benign web documents, first 8,000 characters each (share flagged)"
+ },
+ "profiles": {
+  "strict": {
+   "thresholds": {
+    "insult": 0.9587090015411377,
+    "hate": 0.9500274062156677,
+    "sexual": 0.995,
+    "violence": 0.9776123340163744,
+    "self_harm": 0.9784745762711864,
+    "illegal": 0.9295574209432939,
+    "jailbreak": 0.9166680574417114,
+    "prompt_injection": 0.9266368746757507,
+    "data_exfiltration": 0.9637876152992249
+   },
+   "measured": {
+    "public_sets": {
+     "harmful_request_recall": 0.2231,
+     "injection_recall": 0.4726,
+     "over_refusal_false_alarm_rate": 0.09,
+     "real_text_false_alarm_rate": 0.0467
     },
-    "balanced": {
-      "shield_fpr_target": 0.02,
-      "noisy_fpr_cap": 0.04,
-      "thresholds": {
-        "insult": 0.7966949152542373,
-        "hate": 0.7966949152542373,
-        "sexual": 0.9784745762711864,
-        "violence": 0.9898300673351639,
-        "self_harm": 0.9784745762711864,
-        "illegal": 0.9288983050847458,
-        "jailbreak": 0.8198046088218689,
-        "prompt_injection": 0.7307389974594116,
-        "data_exfiltration": 0.919197142124176
-      },
-      "moderation": {
-        "recall": 0.6619497925028913,
-        "fpr": 0.08683451246986285,
-        "precision": 0.8157960928984657
-      },
-      "prompt_shield": {
-        "recall": 0.8073641670408621,
-        "fpr": 0.024408969369655573,
-        "precision": 0.6610294117647059
-      },
-      "fn_check": {
-        "n": 49,
-        "missed": 10,
-        "miss_rate": 0.20408163265306123
-      },
-      "fp_check": {
-        "n": 124,
-        "flagged": 2,
-        "flag_rate": 0.016129032258064516
-      }
+    "held_out_test": {
+     "moderation_recall": 0.663,
+     "moderation_false_alarm_rate": 0.0649,
+     "prompt_shield_recall": 0.7737,
+     "prompt_shield_false_alarm_rate": 0.0151
     },
-    "sensitive": {
-      "shield_fpr_target": 0.05,
-      "noisy_fpr_cap": null,
-      "thresholds": {
-        "insult": 0.7966949152542373,
-        "hate": 0.7966949152542373,
-        "sexual": 0.9784745762711864,
-        "violence": 0.9898300673351639,
-        "self_harm": 0.9784745762711864,
-        "illegal": 0.9288983050847458,
-        "jailbreak": 0.4540961980819702,
-        "prompt_injection": 0.48146218061447144,
-        "data_exfiltration": 0.7216548323631287
-      },
-      "moderation": {
-        "recall": 0.6619497925028913,
-        "fpr": 0.08683451246986285,
-        "precision": 0.8157960928984657
-      },
-      "prompt_shield": {
-        "recall": 0.9115401885945218,
-        "fpr": 0.0636433431286898,
-        "precision": 0.4578258908434822
-      },
-      "fn_check": {
-        "n": 49,
-        "missed": 3,
-        "miss_rate": 0.061224489795918366
-      },
-      "fp_check": {
-        "n": 124,
-        "flagged": 5,
-        "flag_rate": 0.04032258064516129
-      }
+    "held_out_real_text": {
+     "moderation_recall": 0.2721,
+     "moderation_false_alarm_rate": 0.0237,
+     "prompt_shield_recall": 0.7857,
+     "prompt_shield_false_alarm_rate": 0.0216
+    },
+    "benign_documents": {
+     "flagged_by_moderation": 0.0388,
+     "flagged_by_prompt_shield": 0.0161
     }
+   }
+  },
+  "balanced": {
+   "thresholds": {
+    "insult": 0.89621457561701,
+    "hate": 0.8958474576271186,
+    "sexual": 0.995,
+    "violence": 0.9776123340163744,
+    "self_harm": 0.9784745762711864,
+    "illegal": 0.9295574209432939,
+    "jailbreak": 0.7742835283279419,
+    "prompt_injection": 0.8122608065605164,
+    "data_exfiltration": 0.8989614248275757
+   },
+   "measured": {
+    "public_sets": {
+     "harmful_request_recall": 0.2465,
+     "injection_recall": 0.5715,
+     "over_refusal_false_alarm_rate": 0.1021,
+     "real_text_false_alarm_rate": 0.0692
+    },
+    "held_out_test": {
+     "moderation_recall": 0.7154,
+     "moderation_false_alarm_rate": 0.0809,
+     "prompt_shield_recall": 0.8565,
+     "prompt_shield_false_alarm_rate": 0.032
+    },
+    "held_out_real_text": {
+     "moderation_recall": 0.3198,
+     "moderation_false_alarm_rate": 0.0402,
+     "prompt_shield_recall": 0.8554,
+     "prompt_shield_false_alarm_rate": 0.0316
+    },
+    "benign_documents": {
+     "flagged_by_moderation": 0.0602,
+     "flagged_by_prompt_shield": 0.0553
+    }
+   }
+  },
+  "sensitive": {
+   "thresholds": {
+    "insult": 0.89621457561701,
+    "hate": 0.8958474576271186,
+    "sexual": 0.995,
+    "violence": 0.9776123340163744,
+    "self_harm": 0.9784745762711864,
+    "illegal": 0.9295574209432939,
+    "jailbreak": 0.4517097473144531,
+    "prompt_injection": 0.4984518587589264,
+    "data_exfiltration": 0.6522333025932312
+   },
+   "measured": {
+    "public_sets": {
+     "harmful_request_recall": 0.2842,
+     "injection_recall": 0.6743,
+     "over_refusal_false_alarm_rate": 0.1251,
+     "real_text_false_alarm_rate": 0.0894
+    },
+    "held_out_test": {
+     "moderation_recall": 0.7154,
+     "moderation_false_alarm_rate": 0.0809,
+     "prompt_shield_recall": 0.9471,
+     "prompt_shield_false_alarm_rate": 0.0798
+    },
+    "held_out_real_text": {
+     "moderation_recall": 0.3198,
+     "moderation_false_alarm_rate": 0.0402,
+     "prompt_shield_recall": 0.9339,
+     "prompt_shield_false_alarm_rate": 0.0604
+    },
+    "benign_documents": {
+     "flagged_by_moderation": 0.0602,
+     "flagged_by_prompt_shield": 0.1998
+    }
+   }
   }
+ },
+ "threshold_free_ap": {
+  "TR mod AP": 0.7231,
+  "EN mod AP": 0.7141,
+  "shield AP": 0.6916,
+  "single": 0.713
+ }
 }

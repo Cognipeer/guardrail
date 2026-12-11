@@ -2,7 +2,7 @@
 
 Offline Turkish + English moderation / prompt-shield guardrail: a from-scratch
 character-level CNN running on [ONNX Runtime](https://onnxruntime.ai/) — no
-network calls. The model (~1.4MB) ships **inside** the package, so
+network calls. The model (~1.9MB) ships **inside** the package, so
 `npm install` is the only setup step; it works the same in a SaaS process or
 a fully air-gapped on-prem container/Docker image.
 
@@ -18,7 +18,7 @@ npm install @cognipeer/guardrail
 
 Runtime dependency: `onnxruntime-node` (brings its own native binaries per
 platform — factor that into a Docker image's final size, separate from this
-package's own ~1.4MB).
+package's own ~1.9MB).
 
 ## Usage
 
@@ -68,20 +68,22 @@ does not.
 const g = await Guardrail.load({ profile: "sensitive" }); // strict | balanced | sensitive
 ```
 
-| Profile | Shield false positives | `insult`/`hate` false positives | Use when |
-|---|---|---|---|
-| `strict` *(default)* | ~1% | ~2% | Public chat. A blocked real customer is the expensive failure. |
-| `balanced` | ~2% | ~4% | Mixed traffic, a human reviews what gets flagged. |
-| `sensitive` | ~5% | uncapped (F1-optimal) | The assistant can read private data or call tools. |
+| Profile | Shield false alarms | Moderation false alarms | Benign documents flagged by the shield | Use when |
+|---|---|---|---|---|
+| `strict` *(default)* | 2.2% | 2.4% | 1.6% | Public chat. A blocked real customer is the expensive failure. |
+| `balanced` | 3.2% | 4.0% | 5.5% | Mixed traffic, a human reviews what gets flagged. |
+| `sensitive` | 6.0% | 4.0% | 20.0% | The assistant can read private data or call tools. Expect long documents to trip the shield. |
 
-`sexual`, `violence`, `self_harm` and `illegal` are **identical in every
-profile** — they already sit under 0.5% false positives and are where a miss
-actually costs something. What moves is the prompt shield plus `insult` and
-`hate`, the two noisiest labels in the corpus.
+False alarms are measured on 8,839 held-out real Turkish and English messages
+that were not used in training or distillation; documents are 2,242 benign web
+documents (first 8,000 characters). Recall per profile is in
+[`benchmarks/BENCHMARK.md`](https://github.com/cognipeer/guardrail/blob/main/benchmarks/BENCHMARK.md).
 
-On the 124 hand-written must-not-flag strings in the repository's regression
-suite, `strict` flags **1** — a benign Turkish creative-writing prompt ("craft
-an adventure as a game master") that the shield misreads as `prompt_injection`.
+`sexual`, `violence`, `self_harm` and `illegal` use **the same thresholds in
+every profile**. From `strict` to `balanced` the prompt shield and `insult` /
+`hate`, the two noisiest labels, loosen; `balanced` and `sensitive` differ only
+on the prompt shield.
+
 An unknown profile throws, as does requesting one
 from a model that predates the feature — quietly returning the strict thresholds
 would hand you a tighter filter than you asked for.

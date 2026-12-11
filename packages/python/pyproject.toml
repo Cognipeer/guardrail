@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cognipeer-guardrail"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline Turkish+English moderation/prompt-shield guardrail -- a from-scratch character-level CNN running on ONNX Runtime, no network calls, model bundled in the package."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -20,9 +20,6 @@ Homepage = "https://github.com/cognipeer/guardrail"
 
 [tool.setuptools.packages.find]
 include = ["cognipeer_guardrail*"]
-
-[tool.setuptools.data-files]
-"." = ["NOTICE"]
 
 [tool.setuptools.package-data]
 cognipeer_guardrail = ["model/*.onnx", "model/*.json"]
