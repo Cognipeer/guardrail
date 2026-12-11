@@ -2,7 +2,7 @@
 
 Offline Turkish + English moderation / prompt-shield guardrail: a from-scratch
 character-level CNN running on [ONNX Runtime](https://onnxruntime.ai/) — no
-torch, no network calls, no GPU. The model (~1.4MB) ships **inside** the
+torch, no network calls, no GPU. The model (~1.9MB) ships **inside** the
 package, so `pip install` is the only setup step; it works the same in a SaaS
 process or a fully air-gapped on-prem container.
 

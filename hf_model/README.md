@@ -15,22 +15,33 @@ tags:
 
 # cognipeer/guardrail
 
-A from-scratch, offline character-level CNN for Turkish + English content
-moderation and LLM prompt-shield (jailbreak / prompt-injection / data
-exfiltration) detection. No embeddings, no network calls at inference time --
-runs on ONNX Runtime, CPU-only, 1.4 MB.
+An offline character-level CNN for Turkish + English content moderation and
+LLM prompt-shield (jailbreak / prompt-injection / data exfiltration)
+detection, distilled from a larger fine-tuned transformer teacher. No
+pretrained embeddings, no network calls at inference time -- runs on ONNX
+Runtime, CPU-only, 1.9 MB. Version 0.2.0 (the model in the 0.2.0 packages).
 
 Source, packages and benchmarks: [cognipeer/guardrail](https://github.com/cognipeer/guardrail)
 -- see `benchmarks/BENCHMARK.md` there for how it compares with other
 open-source guardrails. How it was built:
 [docs.cognipeer.com/guardrail/guide/model](https://docs.cognipeer.com/guardrail/guide/model).
 
-## Test-set results (F1-optimal threshold, 116605 rows)
+## Results
 
-| Gate | n+ | AP | AUC | Precision | Recall | F1 |
-|---|---|---|---|---|---|---|
-| Moderation | 43134 | 0.840 | 0.901 | 0.804 | 0.685 | 0.740 |
-| Prompt shield | 6601 | 0.800 | 0.981 | 0.690 | 0.777 | 0.731 |
+One clean evaluation, the same 25,435 rows for every system (public safety
+suites plus held-out Turkish and English real text). Single score = (2 ×
+Turkish moderation AP + English moderation AP + prompt-shield AP) / 4.
+
+| System | Single score | TR moderation AP | EN moderation AP | Shield AP | Real-text false alarms |
+|---|---:|---:|---:|---:|---:|
+| **This model** | **0.713** | 0.723 | 0.714 | 0.692 | 6.9% (`balanced`) |
+| Qwen3Guard-Gen 4B | 0.713 | 0.730 | 0.855 | 0.536 | 16.7% |
+| Qwen3Guard-Gen 8B | 0.749 | 0.770 | 0.883 | 0.571 | 16.1% |
+
+2.15 ms (p50) for a short message on one CPU thread, 27 ms for 2,000
+characters (ONNX Runtime, AMD EPYC 9454). Harmful-request recall is low (0.247
+at `balanced`): use it as a fast first line, not a complete safety system.
+Per-profile numbers: `benchmarks/` in the GitHub repository.
 
 ## Categories
 
@@ -71,6 +82,8 @@ modes: [limitations](https://docs.cognipeer.com/guardrail/guide/limitations).
 
 ## Training data
 
-Trained on licence-cleared public datasets (NonCommercial, unlicensed and
-ShareAlike sources were excluded) plus LLM-generated contrastive examples. The
-training data is not published; attributions are in `NOTICE`.
+The model and its transformer teacher were trained on licence-cleared public
+datasets (NonCommercial, unlicensed and ShareAlike sources were excluded) plus
+LLM-generated contrastive examples; the student also learned from the
+teacher's scores on unlabelled text. The training data is not published;
+attributions are in `NOTICE`.

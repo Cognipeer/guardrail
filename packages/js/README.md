@@ -2,7 +2,7 @@
 
 Offline Turkish + English moderation / prompt-shield guardrail: a from-scratch
 character-level CNN running on [ONNX Runtime](https://onnxruntime.ai/) — no
-network calls. The model (~1.4MB) ships **inside** the package, so
+network calls. The model (~1.9MB) ships **inside** the package, so
 `npm install` is the only setup step; it works the same in a SaaS process or
 a fully air-gapped on-prem container/Docker image.
 
@@ -18,7 +18,7 @@ npm install @cognipeer/guardrail
 
 Runtime dependency: `onnxruntime-node` (brings its own native binaries per
 platform — factor that into a Docker image's final size, separate from this
-package's own ~1.4MB).
+package's own ~1.9MB).
 
 ## Usage
 

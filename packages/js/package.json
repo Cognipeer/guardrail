@@ -1,6 +1,6 @@
 {
   "name": "@cognipeer/guardrail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline Turkish+English moderation/prompt-shield guardrail -- a from-scratch character-level CNN running on ONNX Runtime, no network calls, model bundled in the package.",
   "license": "MIT",
   "main": "src/index.js",
